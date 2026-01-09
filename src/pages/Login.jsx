@@ -53,8 +53,8 @@ const Login = () => {
                 if (data.data) {
                     localStorage.setItem('token', data.data);
                 }
-                // Navigate to a dashboard or home after login
-                navigate('/dashboard');
+                // Login successful - Dashboard removed as requested
+                alert("Login Successful!");
             } else {
                 console.error("Login Error Details:", data); // Explicit error logging
                 setError(data.message || 'Login failed. Please check your credentials.');
