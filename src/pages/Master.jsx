@@ -1,29 +1,33 @@
 import React from 'react';
 
-const Master = () => {
-    return (
-        <div className="card">
-            <h2 style={{ marginBottom: '20px' }}>Master Data Management</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '20px', marginTop: '20px' }}>
-                {['Vehicle Types', 'Cities', 'Routes', 'Expense Categories', 'Party Master', 'Driver Master'].map(item => (
-                    <div key={item} style={{
-                        background: 'rgba(255,255,255,0.05)',
-                        padding: '20px',
-                        borderRadius: '10px',
-                        cursor: 'pointer',
-                        border: '1px solid transparent',
-                        transition: 'all 0.2s'
-                    }}
-                        onMouseOver={(e) => { e.currentTarget.style.borderColor = 'var(--primary-accent)'; }}
-                        onMouseOut={(e) => { e.currentTarget.style.borderColor = 'transparent'; }}
-                    >
-                        <h4 style={{ color: '#f1f5f9' }}>{item}</h4>
-                        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '5px' }}>Manage {item.toLowerCase()}</p>
-                    </div>
-                ))}
+const items = [
+    { title: 'Locations', icon: 'bi-geo-alt-fill', tone: 'blue', text: 'Cities, depots and pick-up points with country and state.' },
+    { title: 'Vehicles', icon: 'bi-truck', tone: 'green', text: 'Lorries, registration, RTO details, types and groups.' },
+    { title: 'Drivers', icon: 'bi-person-badge', tone: 'amber', text: 'Driver records linked to the vehicles they run.' },
+    { title: 'Accounts', icon: 'bi-journal-bookmark', tone: 'violet', text: 'Party ledgers with account groups and types.' },
+    { title: 'Cargo', icon: 'bi-box-seam', tone: 'blue', text: 'Goods and material categories used on lorry receipts.' },
+    { title: 'Financial years', icon: 'bi-calendar-range', tone: 'green', text: 'Open and close years for billing and vouchers.' },
+];
+
+const Master = () => (
+    <>
+        <div className="tp-hello">
+            <div>
+                <h2>Master data</h2>
+                <p>The reference data every LR, bill and voucher is built on.</p>
             </div>
         </div>
-    );
-};
+        <div className="tp-master">
+            {items.map((i) => (
+                <div key={i.title} className="tp-card tp-master__item" tabIndex={0}>
+                    <span className={`tp-kpi__icon ${i.tone}`}><i className={`bi ${i.icon}`}></i></span>
+                    <h4>{i.title}</h4>
+                    <p>{i.text}</p>
+                    <span className="go">Manage <i className="bi bi-arrow-right"></i></span>
+                </div>
+            ))}
+        </div>
+    </>
+);
 
 export default Master;

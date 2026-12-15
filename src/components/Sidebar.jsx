@@ -1,52 +1,62 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 
-const Sidebar = () => {
-    return (
-        <aside className="sidebar">
-            <div className="sidebar-logo">
-                <i className="bi bi-truck-front-fill"></i>
-                <span>TransportPro</span>
+const groups = [
+    {
+        label: 'Overview',
+        links: [{ to: '/dashboard', icon: 'bi-grid-1x2-fill', text: 'Dashboard', end: true }],
+    },
+    {
+        label: 'Organisation',
+        links: [
+            { to: '/dashboard/company/create', icon: 'bi-building-add', text: 'Create Company' },
+            { to: '/dashboard/employee/create', icon: 'bi-person-plus', text: 'Create Employee' },
+            { to: '/dashboard/roles', icon: 'bi-shield-lock', text: 'Role Permission' },
+        ],
+    },
+    {
+        label: 'Data',
+        links: [{ to: '/dashboard/master', icon: 'bi-database-gear', text: 'Master' }],
+    },
+];
+
+const Sidebar = () => (
+    <aside className="tp-sidebar">
+        <div className="tp-brand">
+            <div className="tp-brand__mark"><i className="bi bi-truck-front-fill"></i></div>
+            <div>
+                <div className="tp-brand__name">TransportPro</div>
+                <div className="tp-brand__tag">Fleet &amp; Logistics</div>
             </div>
+        </div>
 
-            <ul className="sidebar-menu">
-                <li className="menu-item">
-                    <NavLink to="/dashboard/company/create" className={({ isActive }) => isActive ? 'menu-link active' : 'menu-link'}>
-                        <i className="bi bi-building-add"></i>
-                        <span>Create Company</span>
-                    </NavLink>
-                </li>
+        <nav>
+            {groups.map((g) => (
+                <div key={g.label}>
+                    <div className="tp-nav__label">{g.label}</div>
+                    {g.links.map((l) => (
+                        <NavLink
+                            key={l.to}
+                            to={l.to}
+                            end={l.end}
+                            className={({ isActive }) => `tp-nav__link${isActive ? ' is-active' : ''}`}
+                        >
+                            <i className={`bi ${l.icon}`}></i>
+                            <span>{l.text}</span>
+                        </NavLink>
+                    ))}
+                </div>
+            ))}
+        </nav>
 
-                <li className="menu-item">
-                    <div className="menu-link" style={{ cursor: 'default', opacity: 0.8 }}>
-                        <i className="bi bi-people"></i>
-                        <span>Employee & User</span>
-                    </div>
-                    <ul className="submenu">
-                        <li className="menu-item">
-                            <NavLink to="/dashboard/employee/create" className={({ isActive }) => isActive ? 'menu-link active' : 'menu-link'}>
-                                <i className="bi bi-person-plus"></i>
-                                <span>Create Employee</span>
-                            </NavLink>
-                        </li>
-                        <li className="menu-item">
-                            <NavLink to="/dashboard/roles" className={({ isActive }) => isActive ? 'menu-link active' : 'menu-link'}>
-                                <i className="bi bi-shield-lock"></i>
-                                <span>Role Permission</span>
-                            </NavLink>
-                        </li>
-                    </ul>
-                </li>
-
-                <li className="menu-item">
-                    <NavLink to="/dashboard/master" className={({ isActive }) => isActive ? 'menu-link active' : 'menu-link'}>
-                        <i className="bi bi-database-gear"></i>
-                        <span>Master</span>
-                    </NavLink>
-                </li>
-            </ul>
-        </aside>
-    );
-};
+        <div className="tp-sidebar__foot">
+            <div className="tp-avatar">AD</div>
+            <div>
+                <b>Admin</b>
+                <span>TransLogistics Ltd.</span>
+            </div>
+        </div>
+    </aside>
+);
 
 export default Sidebar;

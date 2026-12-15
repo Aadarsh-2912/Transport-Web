@@ -4,18 +4,16 @@ import Sidebar from './Sidebar';
 import Header from './Header';
 import '../styles/Dashboard.css';
 
-const DashboardLayout = () => {
-    return (
-        <div className="dashboard-container">
-            <Sidebar />
-            <div className="main-content">
-                <Header />
-                <main className="page-content">
-                    <Outlet />
-                </main>
-            </div>
+const DashboardLayout = () => (
+    <div className="tp-shell">
+        <Sidebar />
+        <div className="tp-main">
+            <Header />
+            <main className="tp-page">
+                <Outlet />
+            </main>
         </div>
-    );
-};
+    </div>
+);
 
 export default DashboardLayout;

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import AuthShell from '../components/AuthShell';
 
 const Login = () => {
     const navigate = useNavigate();
@@ -68,8 +69,8 @@ const Login = () => {
     };
 
     return (
-        <div className="h-[100dvh] w-full flex items-center justify-center bg-gray-50 font-sans overflow-y-auto px-4 py-8">
-            <div className="max-w-md w-full space-y-8 bg-white p-6 sm:p-10 rounded-xl shadow-lg my-auto">
+        <AuthShell>
+            <div className="w-full max-w-md space-y-8 bg-white p-6 sm:p-10 rounded-2xl shadow-xl shadow-indigo-100/60 border border-gray-100">
                 <div>
                     <div className="h-10 w-10 bg-indigo-600 rounded-xl flex items-center justify-center mb-6 shadow-indigo-200 shadow-lg mx-auto">
                         <i className="bi bi-truck text-white text-xl"></i>
@@ -168,8 +169,7 @@ const Login = () => {
                     </p>
                 </div>
             </div>
-        </div>
-
+        </AuthShell>
     );
 };
 
